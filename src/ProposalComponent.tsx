@@ -33,7 +33,7 @@ const ProposalComponent = () => {
     {
       title: "From Touseeq’s Heart 🥹",
       description:
-        "I love you, my begum Saba. You are my peace, my strength, and my happiness. Happy Valentine’s Day! 🌹",
+        "I love you, my begum. You are my peace, my strength, and my happiness. Happy Valentine’s Day! 🌹",
       button: "Read More ❤️",
     },
     {
@@ -53,7 +53,7 @@ const ProposalComponent = () => {
   return (
     <Box
       sx={{
-        height: "100vh",
+        minHeight: "100vh",
         overflow: "hidden",
         display: "flex",
         justifyContent: "center",
@@ -62,6 +62,7 @@ const ProposalComponent = () => {
           "radial-gradient(circle at top left, #ff9a9e 0%, #ffdde1 100%)",
         position: "relative",
         fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+        px: 2,
       }}
     >
       {love && <Confetti recycle={false} numberOfPieces={400} />}
@@ -73,7 +74,7 @@ const ProposalComponent = () => {
             position: "absolute",
             top: `${Math.random() * 100}%`,
             left: `${Math.random() * 100}%`,
-            fontSize: `${12 + Math.random() * 18}px`,
+            fontSize: { xs: `${10 + Math.random() * 10}px`, sm: `${12 + Math.random() * 18}px` },
             animation: `float ${4 + Math.random() * 4}s infinite ease-in-out`,
             opacity: Math.random() * 0.8 + 0.2,
           }}
@@ -85,11 +86,11 @@ const ProposalComponent = () => {
       <Fade in timeout={1000}>
         <Card
           sx={{
-            width: { xs: 320, sm: 440 },
+            width: { xs: "90vw", sm: 440 },
             textAlign: "center",
             borderRadius: 5,
             boxShadow: 25,
-            p: 3,
+            p: { xs: 2, sm: 3 },
             zIndex: 2,
             background:
               "linear-gradient(to bottom right, rgba(255,255,255,0.95), rgba(255,228,230,0.85))",
@@ -97,46 +98,56 @@ const ProposalComponent = () => {
         >
           <CardContent>
             <Typography
-              variant="h4"
+              variant="h5"
               fontWeight="bold"
               gutterBottom
-              sx={{ color: "#e91e63" }}
+              sx={{ color: "#e91e63", fontSize: { xs: "1.2rem", sm: "1.8rem" } }}
             >
               {love ? "Touseeq ❤️ Saba" : steps[step].title}
             </Typography>
 
             {/* Text Description */}
-            <Typography sx={{ mb: 4, fontSize: { xs: "0.9rem", sm: "1rem" } }}>
+            <Typography
+              sx={{
+                mb: 4,
+                fontSize: { xs: "0.85rem", sm: "1rem" },
+                lineHeight: 1.5,
+              }}
+            >
               {love
                 ? "Saba, you are my today, my tomorrow, and my forever. I love you endlessly. — Touseeq ❤️ Happy Valentine’s Day! 💝"
                 : steps[step].description}
-               
             </Typography>
- {love
-                ? <Button
-                    variant="outlined"
-                    size="large"
-                    onClick={() => {
-                        setStep(0)
-                        setLove(false)
-                        
 
-                    }}
-                    sx={{
-                      color: "#e91e63",
-                      borderColor: "#e91e63",
-                      fontWeight: "bold",
-                      borderRadius: 3,
-                      px: 3,
-                      "&:hover": {
-                        backgroundColor: "#ffe4ec",
-                        transform: "scale(1.05)",
-                      },
-                      transition: "all 0.3s ease",
-                    }}
-                  >
-                  Start 
-                  </Button>: ''}
+            {/* Restart Button for Love View */}
+            {love && (
+              <Button
+                variant="outlined"
+                size="large"
+                onClick={() => {
+                  setStep(0);
+                  setLove(false);
+                  audioRef.current.pause();
+                  audioRef.current.currentTime = 0;
+                }}
+                sx={{
+                  color: "#e91e63",
+                  borderColor: "#e91e63",
+                  fontWeight: "bold",
+                  borderRadius: 3,
+                  px: 3,
+                  mb: 2,
+                  "&:hover": {
+                    backgroundColor: "#ffe4ec",
+                    transform: "scale(1.05)",
+                  },
+                  transition: "all 0.3s ease",
+                }}
+              >
+                Start Again 🔄
+              </Button>
+            )}
+
             {/* Buttons container (Back & Next) */}
             {!love && (
               <Box
@@ -148,7 +159,6 @@ const ProposalComponent = () => {
                   gap: 1,
                 }}
               >
-                {/* Back button visible on all steps except first (optional first step also can have back disabled) */}
                 {step > 0 && (
                   <Button
                     variant="outlined"
@@ -159,7 +169,9 @@ const ProposalComponent = () => {
                       borderColor: "#e91e63",
                       fontWeight: "bold",
                       borderRadius: 3,
-                      px: 3,
+                       px: { xs: 3, sm: 4 },
+                        py: 1.5,
+                    flexGrow: { xs: 1, sm: 0 },
                       "&:hover": {
                         backgroundColor: "#ffe4ec",
                         transform: "scale(1.05)",
@@ -171,7 +183,6 @@ const ProposalComponent = () => {
                   </Button>
                 )}
 
-                {/* Next/Continue */}
                 <Button
                   variant="contained"
                   size="large"
@@ -186,8 +197,9 @@ const ProposalComponent = () => {
                     color: "#fff",
                     fontWeight: "bold",
                     borderRadius: 3,
-                    px: 4,
+                    px: { xs: 3, sm: 4 },
                     py: 1.5,
+                    flexGrow: { xs: 1, sm: 0 },
                     "&:hover": {
                       backgroundColor:
                         step === steps.length - 1 ? "#388e3c" : "#d81b60",
