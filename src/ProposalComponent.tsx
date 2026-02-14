@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/purity */
-import  { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import {
   Box,
   Card,
@@ -9,8 +9,6 @@ import {
   Fade,
 } from "@mui/material";
 import Confetti from "react-confetti";
-
-// Import your mp3 from src folder
 import loveAudio from "../public/love.mp3"; // place love.mp3 inside src folder
 
 const ProposalComponent = () => {
@@ -18,7 +16,6 @@ const ProposalComponent = () => {
   const [love, setLove] = useState(false);
   const audioRef = useRef(new Audio(loveAudio));
 
-  // Play music on first button click
   const startMusic = () => {
     const audio = audioRef.current;
     audio.loop = true;
@@ -30,25 +27,25 @@ const ProposalComponent = () => {
     {
       title: "My Love Saba ❤️",
       description:
-        "Hi Saba, this little world was built by Touseeq, just to remind you how special you are to me.",
-      button: "Continue 💕",
+        "Hi Saba, this little world was built by Touseeq, just to remind you how special you are to me. Happy Valentine’s Day! 💕",
+      button: "Continue 💖",
     },
     {
       title: "From Touseeq’s Heart 🥹",
       description:
-        "I love you, my begum Saba. You are my peace, my strength, and my happiness.",
-      button: "Read More 🤍",
+        "I love you, my begum Saba. You are my peace, my strength, and my happiness. Happy Valentine’s Day! 🌹",
+      button: "Read More ❤️",
     },
     {
       title: "Forever Promise 🌹",
       description:
-        "Saba, no matter what life brings, I promise to stand by you, love you, and choose you every single day.",
-      button: "One Last Thing 😌",
+        "Saba, no matter what life brings, I promise to stand by you, love you, and choose you every single day. Happy Valentine’s Day, my love! 💌",
+      button: "One Last Thing 💘",
     },
     {
       title: "Always & Forever 💍",
       description:
-        "Saba, thank you for being my wife, my partner, and my best friend. Yours always — Touseeq ❤️",
+        "Saba, thank you for being my wife, my partner, and my best friend. Yours always — Touseeq ❤️ Happy Valentine’s Day! 💝",
       button: "I Love You 💖",
     },
   ];
@@ -62,15 +59,14 @@ const ProposalComponent = () => {
         justifyContent: "center",
         alignItems: "center",
         background:
-          "radial-gradient(circle at top left, #ff9a9e 0%, #fad0c4 100%)",
+          "radial-gradient(circle at top left, #ff9a9e 0%, #ffdde1 100%)",
         position: "relative",
         fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
       }}
     >
       {love && <Confetti recycle={false} numberOfPieces={400} />}
 
-      {/* Floating Hearts & Flowers */}
-      {[...Array(20)].map((_, i) => (
+      {[...Array(25)].map((_, i) => (
         <Box
           key={i}
           sx={{
@@ -92,11 +88,11 @@ const ProposalComponent = () => {
             width: { xs: 320, sm: 440 },
             textAlign: "center",
             borderRadius: 5,
-            boxShadow: 20,
+            boxShadow: 25,
             p: 3,
             zIndex: 2,
             background:
-              "linear-gradient(to bottom right, rgba(255,255,255,0.9), rgba(255,255,255,0.7))",
+              "linear-gradient(to bottom right, rgba(255,255,255,0.95), rgba(255,228,230,0.85))",
           }}
         >
           <CardContent>
@@ -109,64 +105,100 @@ const ProposalComponent = () => {
               {love ? "Touseeq ❤️ Saba" : steps[step].title}
             </Typography>
 
-            <Typography
-              sx={{ mb: 4, fontSize: { xs: "0.9rem", sm: "1rem" } }}
-            >
+            {/* Text Description */}
+            <Typography sx={{ mb: 4, fontSize: { xs: "0.9rem", sm: "1rem" } }}>
               {love
-                ? "Saba, you are my today, my tomorrow, and my forever. I love you endlessly. — Touseeq ❤️"
+                ? "Saba, you are my today, my tomorrow, and my forever. I love you endlessly. — Touseeq ❤️ Happy Valentine’s Day! 💝"
                 : steps[step].description}
+               
             </Typography>
+ {love
+                ? <Button
+                    variant="outlined"
+                    size="large"
+                    onClick={() => {
+                        setStep(0)
+                        setLove(false)
+                        
 
-            {!love && step < steps.length - 1 && (
-              <Button
-                variant="contained"
-                size="large"
-                onClick={() => {
-                  if (step === 0) startMusic();
-                  setStep(step + 1);
-                }}
+                    }}
+                    sx={{
+                      color: "#e91e63",
+                      borderColor: "#e91e63",
+                      fontWeight: "bold",
+                      borderRadius: 3,
+                      px: 3,
+                      "&:hover": {
+                        backgroundColor: "#ffe4ec",
+                        transform: "scale(1.05)",
+                      },
+                      transition: "all 0.3s ease",
+                    }}
+                  >
+                  Start 
+                  </Button>: ''}
+            {/* Buttons container (Back & Next) */}
+            {!love && (
+              <Box
                 sx={{
-                  backgroundColor: "#e91e63",
-                  color: "#fff",
-                  fontWeight: "bold",
-                  borderRadius: 3,
-                  px: 4,
-                  py: 1.5,
-                  "&:hover": {
-                    backgroundColor: "#d81b60",
-                    transform: "scale(1.05)",
-                  },
-                  transition: "all 0.3s ease",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  mt: 2,
+                  flexWrap: "wrap",
+                  gap: 1,
                 }}
               >
-                {steps[step].button}
-              </Button>
-            )}
+                {/* Back button visible on all steps except first (optional first step also can have back disabled) */}
+                {step > 0 && (
+                  <Button
+                    variant="outlined"
+                    size="large"
+                    onClick={() => setStep(step - 1)}
+                    sx={{
+                      color: "#e91e63",
+                      borderColor: "#e91e63",
+                      fontWeight: "bold",
+                      borderRadius: 3,
+                      px: 3,
+                      "&:hover": {
+                        backgroundColor: "#ffe4ec",
+                        transform: "scale(1.05)",
+                      },
+                      transition: "all 0.3s ease",
+                    }}
+                  >
+                    Back 🔙
+                  </Button>
+                )}
 
-            {!love && step === steps.length - 1 && (
-              <Button
-                variant="contained"
-                size="large"
-                onClick={() => {
-                  startMusic();
-                  setLove(true);
-                }}
-                sx={{
-                  backgroundColor: "#4caf50",
-                  color: "#fff",
-                  fontWeight: "bold",
-                  borderRadius: 3,
-                  px: 4,
-                  py: 1.5,
-                  "&:hover": {
-                    backgroundColor: "#388e3c",
-                    transform: "scale(1.05)",
-                  },
-                  transition: "all 0.3s ease",
-                }}
-              >
-                {steps[step].button}
-              </Button>
+                {/* Next/Continue */}
+                <Button
+                  variant="contained"
+                  size="large"
+                  onClick={() => {
+                    if (step === 0) startMusic();
+                    if (step === steps.length - 1) setLove(true);
+                    else setStep(step + 1);
+                  }}
+                  sx={{
+                    backgroundColor:
+                      step === steps.length - 1 ? "#4caf50" : "#e91e63",
+                    color: "#fff",
+                    fontWeight: "bold",
+                    borderRadius: 3,
+                    px: 4,
+                    py: 1.5,
+                    "&:hover": {
+                      backgroundColor:
+                        step === steps.length - 1 ? "#388e3c" : "#d81b60",
+                      transform: "scale(1.05)",
+                    },
+                    transition: "all 0.3s ease",
+                  }}
+                >
+                  {steps[step].button}
+                </Button>
+              </Box>
             )}
 
             {/* Built by Touseeq at the bottom */}
@@ -182,7 +214,6 @@ const ProposalComponent = () => {
         </Card>
       </Fade>
 
-      {/* CSS Animation */}
       <style>
         {`
           @keyframes float {
